@@ -165,6 +165,22 @@ body button.services-menu__trigger::after { content: ""; position: absolute; lef
   .site-header__settings-button { flex-shrink: 0; width: 34px; height: 34px; }
   .site-header__mobile-menu { display: none; flex-direction: column; gap: 4px; padding: 16px max(20px, calc((100% - 1200px) / 2)); border-top: 1px solid var(--color-line); background: var(--color-paper); }
   .site-header__mobile-menu--open { display: flex; }
+  // While the menu is open, sit above the back-to-top button (45) but stay
+  // below the cookie banner (60) so consent controls remain usable.
+  .site-header--menu-open { z-index: 50; }
+  // The header is sticky, so a menu taller than the screen can't be reached by
+  // scrolling the page. Cap it to the space below the 76px bar (+1px border)
+  // and above the cookie banner while that is showing (--cookie-banner-height,
+  // set by CookieConsent.tsx), and let it scroll on its own; the bar with the
+  // menu/settings buttons stays put. dvh tracks mobile browser toolbars; the
+  // vh line is the fallback.
+  .site-header__mobile-menu {
+    max-height: calc(100vh - 77px - var(--cookie-banner-height, 0px));
+    max-height: calc(100dvh - 77px - var(--cookie-banner-height, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
   .site-header .site-header__mobile-menu a { padding: 8px 0 8px 16px; color: var(--color-primary); font-size: variables.$font-size-lg; &:hover { color: var(--color-acid); } }
   .site-header .mobile-services { padding: 0 0 0 16px; }
   .site-header .mobile-services__trigger { padding: 8px 0; color: var(--color-primary); font-size: variables.$font-size-xl; }
