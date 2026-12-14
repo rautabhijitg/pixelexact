@@ -103,7 +103,7 @@ export default function Header({
     };
 
     return (
-        <header className="site-header">
+        <header className={`site-header${menuOpen ? " site-header--menu-open" : ""}`}>
             <a className="site-header__skip-link" href="#main-content">Skip to main content</a>
             <nav className="site-header__nav site-container" aria-label="Primary navigation">
                 <Link className="site-header__wordmark" href="/" aria-label="Pixel Exact home" onClick={closeMenu}>
