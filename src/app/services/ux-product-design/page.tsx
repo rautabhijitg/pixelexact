@@ -22,6 +22,7 @@ const relatedCapabilities = [
     ["UI & Design Systems", "Translate validated UX wireframes into a production-grade visual design language with reusable tokens and governed components built to scale.", "/services/ui-design-systems"],
     ["Frontend & Application Engineering", "Turn UX prototypes directly into pixel-perfect, accessible, and performant production code, eliminating the traditional design-to-development handoff gap.", "/services/frontend-application-development"],
     ["Strategic UX Consultancy", "Targeted senior audits, UX teardowns, and accessibility advisory for teams needing immediate validation without a full project scope.", "/services/consultancy"],
+    ["Accessibility Development & Consulting", "Turn accessibility findings into a prioritized roadmap, inclusive design decisions, and code-level remediation.", "/services/accessibility-development"],
 ] as const;
 
 export default function UxProductDesignPage() {

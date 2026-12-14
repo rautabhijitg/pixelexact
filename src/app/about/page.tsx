@@ -9,13 +9,13 @@ import Header from "@/components/Header/Header";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-    title: "About",
+    title: "About Us: Senior-Led UX & Frontend Studio",
     description: "Pixel Exact is a senior-led, AI-enabled studio doing UX, UI, and frontend development as one connected team, from research through to production.",
     path: "/about",
 });
 
 const missionVision = [
-    ["Our Mission", "To eliminate the costly friction, design drift, and communication gaps between design and code. We provide growing startups, scaling SaaS teams, and enterprise product leaders with direct access to senior practitioners, delivering institutional-grade UI/UX and production-ready frontend code 2x to 3x faster without compromising architectural integrity."],
+    ["Our Mission", "To eliminate the costly friction, design drift, and communication gaps between design and code. We provide growing startups, scaling SaaS teams, and enterprise product leaders with direct access to senior practitioners, delivering institutional-grade UI/UX and production-ready frontend code on compressed timelines, without compromising architectural integrity."],
     ["Our Vision", "To set the benchmark for the modern, AI-native digital product studio: an agile environment where cross-functional senior talent and intelligent automation work in tandem, empowering businesses to launch, scale, and modernize interfaces with zero wasted cycles."],
 ] as const;
 
@@ -107,7 +107,7 @@ export default function AboutPage() {
 
                 <section className="service-page__section service-page__section--alt" id="operating-model">
                     <div className="service-page__wrap">
-                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">SPEED WITHOUT THE ASTERISK</p><h2>Why We Deliver 2x&ndash;3x Faster Without Cutting Corners</h2><p className="service-page__index-summary">Traditional agencies move slowly because of departmental silos, endless approval chains, and fragmented handoffs between design and engineering. We achieve compressed delivery cycles by unifying the entire pipeline.</p></div></Reveal>
+                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">SPEED WITHOUT THE ASTERISK</p><h2>Why We Deliver Faster Without Cutting Corners</h2><p className="service-page__index-summary">Traditional agencies move slowly because of departmental silos, endless approval chains, and fragmented handoffs between design and engineering. We achieve compressed delivery cycles by unifying the entire pipeline.</p></div></Reveal>
                         <Reveal>
                             <div className="service-page__outcomes">
                                 {operatingModel.map(([label, text]) => <p key={label}><Check aria-hidden="true" size={18} /><strong>{label}:</strong>&nbsp;{text}</p>)}

@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 
 export function GET() {
     const services = serviceOrder
-        .map((slug) => `- [${servicePages[slug].title}](${SITE_URL}/services/${slug})`)
+        .map((slug) => `- [${servicePages[slug].title}](${SITE_URL}/services/${slug}): ${servicePages[slug].menuDescription}`)
         .join("\n");
 
     const work = caseStudies
@@ -25,7 +25,7 @@ export function GET() {
 
     const body = `# ${SITE_NAME}
 
-> Senior-led, AI-enabled UX, UI, and frontend development studio. Pixel-accurate execution, design and code held together, delivered fast.
+> Senior-led, AI-enabled studio for UX and UI design, digital accessibility, and frontend and software development. Pixel-accurate execution, design and code held together, delivered fast.
 
 ## Services
 ${services}

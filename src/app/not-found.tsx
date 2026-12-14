@@ -29,6 +29,7 @@ export default function NotFound() {
 
                 <section className="service-page__section">
                     <div className="service-page__wrap">
+                        <h2 className="sr-only">Where to go next</h2>
                         <div className="service-page__text-grid">
                             <div className="service-page__text-grid-item"><h3>Services</h3><p>See everything Pixel Exact does, from UX research to production frontend code.</p><Link href="/services">Explore services <ArrowUpRight aria-hidden="true" size={14} /></Link></div>
                             <div className="service-page__text-grid-item"><h3>Work</h3><p>A sample of the kind of engagements we take from research through to a shipped product.</p><Link href="/work">See our work <ArrowUpRight aria-hidden="true" size={14} /></Link></div>

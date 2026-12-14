@@ -34,7 +34,7 @@ const whyItWorks: [string, string][] = [
     ["A future-ready UI foundation", "Your new presentation layer evolves on its own from here, supporting faster feature delivery, easier maintenance, and long-term scalability."],
 ];
 
-const related = ["frontend-application-development", "consultancy"]
+const related = ["frontend-application-development", "consultancy", "accessibility-development", "software-development"]
     .map((slug) => servicePages[slug])
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
 

@@ -124,6 +124,8 @@ export default function HealthcarePortalCaseStudyPage() {
 
                 <section className="service-page__section">
                     <div className="service-page__wrap">
+                        {/* Section heading for the results cards (their h3s otherwise follow the h1 directly); the visible caption below carries the same label. */}
+                        <h2 className="sr-only">Results one month after launch</h2>
                         <Reveal>
                             <div className="service-page__deliverables">
                                 {launchResults.map(([stat, description]) => (
@@ -141,7 +143,7 @@ export default function HealthcarePortalCaseStudyPage() {
                 <section className="service-page__section service-page__section--alt">
                     <div className="service-page__wrap">
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Project overview" tabIndex={0}>
                                 <table className="service-page__table">
                                     <tbody>
                                         {overview.map(([field, detail]) => <tr key={field}><th scope="row">{field}</th><td>{detail}</td></tr>)}
@@ -355,7 +357,7 @@ export default function HealthcarePortalCaseStudyPage() {
                             </div>
                         </Reveal>
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Before and after metrics" tabIndex={0}>
                                 <table className="service-page__table">
                                     <caption className="sr-only">Before and after metrics</caption>
                                     <thead><tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>

@@ -19,7 +19,7 @@ export default function Footer() {
                     </div>
                 </div>
                 <div><h2>Company</h2><Link href="/about">About</Link><Link href="/work">Work</Link><Link href="/insights">Insights</Link></div>
-                <div><h2>Services</h2><Link href="/services">All services</Link><Link href="/services/ux-product-design">UX &amp; Product Design</Link><Link href="/services/ui-design-systems">UI &amp; Design Systems</Link><Link href="/services/frontend-application-development">Development</Link><Link href="/services/website-design-development">Website Design &amp; Development</Link><Link href="/services/legacy-application-modernization">Legacy Application Modernization</Link></div>
+                <div><h2>Services</h2><Link href="/services">All services</Link><Link href="/services/ux-product-design">UX &amp; Product Design</Link><Link href="/services/ui-design-systems">UI &amp; Design Systems</Link><Link href="/services/accessibility-development">Accessibility Development</Link><Link href="/services/frontend-application-development">Frontend Development</Link><Link href="/services/software-development">Software Development</Link><Link href="/services/website-design-development">Website Design &amp; Development</Link><Link href="/services/consultancy">Consultancy</Link><Link href="/services/legacy-application-modernization">Legacy Application Modernization</Link></div>
                 <div><h2>Contact</h2><p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p><p><Link href="/contact">Book a consultation</Link></p></div>
             </div>
             <div className="site-container site-footer__bottom">

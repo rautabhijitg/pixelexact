@@ -70,6 +70,7 @@ export default function CookieConsent() {
     const dialogRef = useRef<HTMLDivElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
     const lastFocusedRef = useRef<HTMLElement | null>(null);
+    const bannerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         // Deliberate exception to the "no setState directly in an effect"
@@ -140,6 +141,39 @@ export default function CookieConsent() {
         };
     }, [dialogOpen]);
 
+    // Publish the banner's height as --cookie-banner-height so the page can
+    // reserve scroll padding for it (_base.scss): the browser then keeps
+    // keyboard focus clear of the fixed banner (WCAG 2.4.11).
+    const bannerShowing = hydrated && bannerVisible && !dialogOpen;
+    useEffect(() => {
+        const banner = bannerRef.current;
+        if (!bannerShowing || !banner) return;
+        const root = document.documentElement;
+        const observer = new ResizeObserver(() => {
+            root.style.setProperty("--cookie-banner-height", `${Math.ceil(banner.getBoundingClientRect().height)}px`);
+        });
+        observer.observe(banner);
+
+        // Browsers don't scroll on focus when the target is technically inside
+        // the viewport but sitting under a fixed overlay, so nudge the page
+        // until the newly focused element clears the banner.
+        function onFocusIn(event: FocusEvent) {
+            const target = event.target as HTMLElement | null;
+            if (!target || !banner || banner.contains(target) || target.closest(".site-header, .back-to-top")) return;
+            const rect = target.getBoundingClientRect();
+            const bannerTop = banner.getBoundingClientRect().top;
+            const overlap = rect.bottom - bannerTop + 16;
+            if (overlap > 0) window.scrollBy({ top: overlap, behavior: "instant" });
+        }
+        document.addEventListener("focusin", onFocusIn);
+
+        return () => {
+            observer.disconnect();
+            document.removeEventListener("focusin", onFocusIn);
+            root.style.removeProperty("--cookie-banner-height");
+        };
+    }, [bannerShowing]);
+
     const commit = (next: ConsentPreferences) => {
         writeConsent(next);
         applyConsentToGoogle(next);
@@ -177,6 +211,7 @@ export default function CookieConsent() {
                     role="region"
                     aria-label="Cookie consent"
                     aria-hidden={dialogOpen}
+                    ref={bannerRef}
                 >
                     <div className="cookie-consent-banner__inner">
                         <p className="cookie-consent-banner__text">

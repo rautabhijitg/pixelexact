@@ -1,6 +1,14 @@
 html {
   scroll-behavior: smooth;
+  // Keep focused elements and in-page anchor targets clear of the sticky
+  // header (top) and, while it is showing, the fixed cookie banner (bottom).
+  // WCAG 2.4.11 Focus Not Obscured.
+  scroll-padding-top: 96px;
+  scroll-padding-bottom: calc(var(--cookie-banner-height, 0px) + 16px);
 }
+
+// Lets the last elements on a page scroll clear of the cookie banner.
+body { padding-bottom: var(--cookie-banner-height, 0px); }
 
 // Shared hero entrance sequence. Referenced from page.scss (.pe__hero) and
 // _service-page.scss (.service-page__hero) so every page gets the same feel.

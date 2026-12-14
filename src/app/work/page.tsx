@@ -9,7 +9,7 @@ import { caseStudies } from "@/data/caseStudies";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-    title: "Work",
+    title: "Selected Work: UX, UI & Frontend Projects",
     description: "Selected product, platform, and interface work from Pixel Exact: UX redesigns, MVP launches, and legacy frontend modernization.",
     path: "/work",
 });

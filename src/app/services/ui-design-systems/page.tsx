@@ -23,6 +23,7 @@ const relatedCapabilities = [
     ["Frontend & Application Development", "Transform your design tokens and Figma components into production-grade, accessible code through decoupled frontend architecture.", "/services/frontend-application-development"],
     ["Website Design & Development", "Deploy high-converting, blazing-fast marketing platforms powered by the exact same design system tokens as your product.", "/services/website-design-development"],
     ["Design Toolkit (40+ Components)", "Accelerate time-to-market immediately by adopting our battle-tested, pre-built component suite built for immediate styling and deployment.", "/services/design-toolkit"],
+    ["Accessibility Development & Consulting", "Build WCAG 2.2 AA into your tokens and components, so every screen inherits accessible patterns by default.", "/services/accessibility-development"],
 ] as const;
 
 export default function UiDesignSystemsPage() {
@@ -128,7 +129,7 @@ export default function UiDesignSystemsPage() {
                 <section className="service-page__section">
                     <div className="service-page__wrap">
                         <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">NEXT STEPS & COMPLEMENTARY CAPABILITIES</p><h2>Often paired with this work.</h2></div></Reveal>
-                        <div className="service-page__related">{relatedCapabilities.map(([title, description, href], index) => <Reveal key={title} index={index}><Link className="service-page__related-card" href={href}><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" size={18} /></Link></Reveal>)}</div>
+                        <div className="service-page__related">{relatedCapabilities.map(([title, description, href], index) => { const isLast = index === relatedCapabilities.length - 1 && relatedCapabilities.length % 2 === 1; return <Reveal className={isLast ? "service-page__related-card--wide" : undefined} key={title} index={index}><Link className="service-page__related-card" href={href}><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" size={18} /></Link></Reveal>; })}</div>
                     </div>
                 </section>
 

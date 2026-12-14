@@ -30,6 +30,8 @@
     }
   }
 
+  &__context { padding: 12px 16px; border-left: 3px solid var(--color-acid); background: var(--color-background-secondary); color: var(--color-text-secondary); font-size: variables.$font-size-md; }
+  &__context strong { color: var(--color-text); }
   &__error { color: var(--color-acid); font-size: variables.$font-size-sm; }
 
   &__submit {

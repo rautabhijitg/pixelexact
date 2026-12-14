@@ -134,7 +134,7 @@ export default function B2BFintechOnboardingCaseStudyPage() {
                 <section className="service-page__section service-page__section--alt">
                     <div className="service-page__wrap">
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Project overview" tabIndex={0}>
                                 <table className="service-page__table">
                                     <tbody>
                                         {overview.map(([field, detail]) => <tr key={field}><th scope="row">{field}</th><td>{detail}</td></tr>)}
@@ -230,7 +230,7 @@ export default function B2BFintechOnboardingCaseStudyPage() {
                             </div>
                         </Reveal>
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Persona overview" tabIndex={0}>
                                 <table className="service-page__table">
                                     <tbody>
                                         {personaOverview.map(([field, detail]) => <tr key={field}><th scope="row">{field}</th><td>{detail}</td></tr>)}
@@ -337,7 +337,7 @@ export default function B2BFintechOnboardingCaseStudyPage() {
                         {wireframeSections.map(([section, fields], index) => (
                             <Reveal className="service-page__checklist-block" key={section} index={index}>
                                 <h3>{section}</h3>
-                                <div className="service-page__table-wrap">
+                                <div className="service-page__table-wrap" role="region" aria-label={`${section} fields`} tabIndex={0}>
                                     <table className="service-page__table">
                                         <thead><tr><th>Field</th><th>Notes</th></tr></thead>
                                         <tbody>
@@ -368,7 +368,7 @@ export default function B2BFintechOnboardingCaseStudyPage() {
                             ))}
                         </div>
                         <Reveal index={1}>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Outcome metrics" tabIndex={0}>
                                 <table className="service-page__table">
                                     <thead><tr><th>Key metric</th><th>Legacy state</th><th>Target state</th><th>Measured outcome</th></tr></thead>
                                     <tbody>
