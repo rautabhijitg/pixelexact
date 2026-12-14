@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { startTransition, useEffect, useRef, useState, type FormEvent } from "react";
 import { CONTACT_EMAIL } from "@/lib/seo";
+import { servicePages } from "@/components/ServicePage/serviceData";
 import {
     EMAIL_PATTERN,
     NAME_MAX_LENGTH,
@@ -14,12 +15,30 @@ import {
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 type Status = "idle" | "submitting" | "success" | "error";
 
+const FIELD_ORDER = ["name", "email", "message"] as const;
+
+/**
+ * Moves focus to the first invalid field so keyboard and screen-reader users
+ * land on the problem (and hear its error via aria-describedby). Deferred one
+ * tick so React has rendered the error message and aria attributes first.
+ */
+function focusFirstInvalid(form: HTMLFormElement, errors: Errors) {
+    const first = FIELD_ORDER.find((field) => errors[field]);
+    if (!first) return;
+    setTimeout(() => form.querySelector<HTMLElement>(`#${first}`)?.focus(), 0);
+}
+
 export default function ContactForm() {
     const [status, setStatus] = useState<Status>("idle");
     const [errors, setErrors] = useState<Errors>({});
+    const [serviceSlug, setServiceSlug] = useState("");
     const startedAtRef = useRef(0);
     useEffect(() => {
         startedAtRef.current = Date.now();
+        // Service pages link here as /contact?service=<slug>. Read it client-side
+        // (rather than via searchParams) so /contact stays statically rendered.
+        const slug = new URLSearchParams(window.location.search).get("service") ?? "";
+        if (Object.hasOwn(servicePages, slug)) startTransition(() => setServiceSlug(slug));
     }, []);
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -48,7 +67,10 @@ export default function ContactForm() {
         else if (message.length > MESSAGE_MAX_LENGTH) nextErrors.message = `Message must be ${MESSAGE_MAX_LENGTH} characters or fewer.`;
 
         setErrors(nextErrors);
-        if (Object.keys(nextErrors).length > 0) return;
+        if (Object.keys(nextErrors).length > 0) {
+            focusFirstInvalid(form, nextErrors);
+            return;
+        }
 
         setStatus("submitting");
 
@@ -62,12 +84,16 @@ export default function ContactForm() {
                     company: company.slice(0, COMPANY_MAX_LENGTH),
                     message,
                     startedAt: startedAtRef.current,
+                    service: serviceSlug || undefined,
                 }),
             });
 
             if (!response.ok) {
                 const body = await response.json().catch(() => null) as { fieldErrors?: Errors } | null;
-                if (body?.fieldErrors) setErrors(body.fieldErrors);
+                if (body?.fieldErrors) {
+                    setErrors(body.fieldErrors);
+                    focusFirstInvalid(form, body.fieldErrors);
+                }
                 throw new Error("Request failed");
             }
 
@@ -88,6 +114,7 @@ export default function ContactForm() {
 
     return (
         <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            {serviceSlug && <p className="contact-form__context">Regarding: <strong>{servicePages[serviceSlug].title}</strong></p>}
             <div className="contact-form__honeypot" aria-hidden="true">
                 <label htmlFor="company_website">Leave this field empty</label>
                 <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />

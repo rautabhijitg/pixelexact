@@ -33,12 +33,26 @@
   &__hero-image { object-fit: cover; }
   &__hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 26, 46, .78), rgba(11, 26, 46, .88)); }
   &__hero--photo { border-bottom-color: transparent; }
-  &__hero--photo .service-page__eyebrow { color: var(--color-acid); }
+  // Brand red (#e31f2b) is only ~2.5-3.6:1 on the navy CTA band and the dark
+  // photo scrim - below WCAG 1.4.3's 4.5:1 for 12px text. On dark surfaces use
+  // the lighter tint (the same value as the dark-theme --color-acid), ~4.6:1 on
+  // navy and higher on the scrim.
+  &__hero--photo .service-page__eyebrow, &__cta .service-page__eyebrow { color: #ff7a7f; }
   &__hero--photo h1, &__hero--photo .service-page__summary { color: var(--color-white); }
   &__hero--photo .service-page__index-summary { color: #b7cce0; }
   &__hero-media ~ .service-page__wrap { position: relative; z-index: 1; }
   &__hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; & > * { min-width: 0; } }
   &__eyebrow { color: var(--color-acid); font-size: variables.$font-size-xs; font-weight: 600; letter-spacing: .14em; }
+  // --color-acid is 4.39:1 on the light-grey alt background (fails WCAG 1.4.3 at
+  // this size); --color-secondary is 4.66:1 there. Dark theme values pass either way.
+  &__section--alt {
+    .service-page__eyebrow,
+    .service-page__deliverable span,
+    .service-page__process-step > span,
+    .service-page__service-card > span,
+    .service-page__situation span,
+    .service-page__text-grid-item > span { color: var(--color-secondary); }
+  }
   &__hero h1 { max-width: 12ch; margin-top: 22px; font-size: variables.$font-size-display-lg; overflow-wrap: break-word; }
   &__hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 0px; }
   &__hero-cta .service-page__button { margin-top: 32px; }
@@ -151,6 +165,8 @@
   // plain lists. Table scrolls horizontally on narrow screens instead of
   // forcing column widths that overflow the viewport.
   &__table-wrap { overflow-x: auto; border: 1px solid var(--color-border); }
+  &__code-panel:focus-visible,
+  &__table-wrap:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
   &__deliverables + &__table-wrap { margin-top: 32px; }
   &__table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: variables.$font-size-base; }
   &__table th, &__table td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); }
@@ -196,6 +212,27 @@
   &__code-panel .service-page__label { display: block; margin-bottom: 12px; }
   &__art-caption { margin-top: 16px; text-align: center; }
   &__index-summary--spaced { margin-top: 24px; }
+
+  // Offering / lifecycle-stage blocks: a text-grid item carrying a lead line and a bullet list.
+  &__text-grid-item .service-page__list { margin-top: 16px; }
+  &__text-grid-item > span { display: block; margin-bottom: 14px; color: var(--color-acid); font-family: variables.$font-family-display; font-size: variables.$font-size-sm; }
+  &__note { max-width: 60ch; margin-top: 18px; color: var(--color-text-secondary); font-size: variables.$font-size-md; font-style: italic; line-height: 1.55; }
+
+  // Labelled groups of chips (e.g. technologies, audiences), left-aligned to sit under a section head.
+  &__chips--start { justify-content: flex-start; margin: 0; padding: 0; list-style: none; }
+  &__chip-group + &__chip-group { margin-top: 28px; }
+  &__chip-group h3 { margin-bottom: 14px; color: var(--color-text-secondary); font-family: variables.$font-family-body; font-size: variables.$font-size-xs; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  &__outcomes + &__chip-group { margin-top: 40px; }
+
+  // Spacing for blocks that follow a grid/process inside the same section
+  // (Reveal wraps children in its own div, so these are explicit modifiers).
+  &__flow--after { margin-top: 48px; }
+  &__flow--spaced { margin-bottom: 40px; }
+  &__flow + &__note { margin-top: 14px; }
+  &__table-wrap + &__note, &__chip-group + &__note { margin-top: 20px; }
+  &__after { margin-top: 32px; }
+  &__table a { color: var(--color-primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  &__table th[scope="row"] { background: var(--color-paper); color: var(--color-text); font-family: variables.$font-family-body; }
 
   // Two-tier "what changes / what's preserved" boundary diagram.
   &__boundary { display: flex; flex-direction: column; align-items: center; gap: 4px; }

@@ -23,6 +23,7 @@ const relatedCapabilities = [
     ["Design Toolkit (40+ Pre-Built Components)", "Kickstart your sprint velocity immediately with our decoupled, multi-theme, and RTL-ready component library.", "/services/design-toolkit"],
     ["Website Design & Development", "Full-cycle marketing web platforms engineered for maximum Core Web Vitals performance, technical SEO, and conversion.", "/services/website-design-development"],
     ["Technical Consulting & Code Audits", "Targeted senior audits to resolve frontend performance bottlenecks, accessibility compliance issues, or legacy architectural drift.", "/services/consultancy"],
+    ["Software Development & Product Engineering", "Need the whole product, not just the interface? Discovery, backend, mobile, QA, and release from one senior-led team.", "/services/software-development"],
 ] as const;
 
 export default function FrontendApplicationDevelopmentPage() {
@@ -73,7 +74,7 @@ export default function FrontendApplicationDevelopmentPage() {
                         <p className="service-page__summary">{service.summary}</p>
                     </div>
                     <div className="service-page__wrap">
-                        <p className="service-page__index-summary">Too many engineering teams watch high-fidelity designs degrade during implementation, bogged down by monolithic codebases, fragile dependencies, and endless rework. We engineer clean, accessible, production-grade interfaces that match design specifications down to the exact pixel. By embedding AI-native workflows, including intelligent linting, AI-assisted scaffolding, and automated testing, into our development pipeline, we deliver robust frontends 2x to 3x faster without cutting architectural corners. Whether modernizing legacy enterprise platforms or launching high-performance web applications, our decoupled architecture isolates the presentation layer so your teams can deploy UI updates safely across any technology stack.</p>
+                        <p className="service-page__index-summary">Too many engineering teams watch high-fidelity designs degrade during implementation, bogged down by monolithic codebases, fragile dependencies, and endless rework. We engineer clean, accessible, production-grade interfaces that match design specifications down to the exact pixel. By embedding AI-native workflows, including intelligent linting, AI-assisted scaffolding, and automated testing, into our development pipeline, we deliver robust frontends on compressed timelines without cutting architectural corners. Whether modernizing legacy enterprise platforms or launching high-performance web applications, our decoupled architecture isolates the presentation layer so your teams can deploy UI updates safely across any technology stack.</p>
                     </div>
                 </section>
 
@@ -113,7 +114,7 @@ export default function FrontendApplicationDevelopmentPage() {
 
                 <section className="service-page__section">
                     <div className="service-page__wrap">
-                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">THE DELIVERY ENGINE</p><h2>High Velocity, Senior Governance: How AI Powers 2x&ndash;3x Faster Delivery</h2><p className="service-page__index-summary">{service.intro}</p></div></Reveal>
+                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">THE DELIVERY ENGINE</p><h2>High Velocity, Senior Governance: How AI Speeds Up Delivery</h2><p className="service-page__index-summary">{service.intro}</p></div></Reveal>
                         <div className="service-page__process">{service.process.map(([title, description], index) => <Reveal className="service-page__process-step" key={title} index={index}><span>0{index + 1}</span><h3><CircleArrowRight aria-hidden="true" size={22} />{title}</h3><p>{description}</p></Reveal>)}</div>
                     </div>
                 </section>
@@ -128,7 +129,7 @@ export default function FrontendApplicationDevelopmentPage() {
                 <section className="service-page__section">
                     <div className="service-page__wrap">
                         <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">NEXT STEPS & COMPLEMENTARY CAPABILITIES</p><h2>Often paired with this work.</h2></div></Reveal>
-                        <div className="service-page__related">{relatedCapabilities.map(([title, description, href], index) => <Reveal key={title} index={index}><Link className="service-page__related-card" href={href}><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" size={18} /></Link></Reveal>)}</div>
+                        <div className="service-page__related">{relatedCapabilities.map(([title, description, href], index) => { const isLast = index === relatedCapabilities.length - 1 && relatedCapabilities.length % 2 === 1; return <Reveal className={isLast ? "service-page__related-card--wide" : undefined} key={title} index={index}><Link className="service-page__related-card" href={href}><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" size={18} /></Link></Reveal>; })}</div>
                     </div>
                 </section>
 

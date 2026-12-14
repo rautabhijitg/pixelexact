@@ -54,8 +54,8 @@ export const caseStudies: CaseStudy[] = [
         tag: "Legacy modernization",
         title: "Presentation-layer modernization",
         summary: "A modern, on-brand interface for a mission-critical legacy application, delivered without a backend rewrite or business disruption.",
-        metaDescription: "How a mission-critical enterprise legacy application got a modern, consistent interface without a backend rewrite: a presentation-layer modernization case study covering design systems, SCSS architecture, and incremental migration.",
-        seoTitle: "Legacy Application Modernization Case Study: Presentation-Layer Rebuild",
+        metaDescription: "How an enterprise legacy application got a modern, consistent interface without a backend rewrite: design systems, SCSS architecture and incremental migration.",
+        seoTitle: "Legacy UI Modernization Case Study",
         relatedService: "legacy-application-modernization",
         art: "modernization",
         focus: [
@@ -71,7 +71,7 @@ export const caseStudies: CaseStudy[] = [
         title: "Our Own AI-Enabled Website Build",
         summary: "How we used ChatGPT, Claude, and Gemini inside a senior-led delivery process to design, build, and ship pixelexact.com.",
         metaDescription: "How Pixel Exact used ChatGPT, Claude, and Gemini inside a senior-led delivery process to design, build, and ship pixelexact.com.",
-        seoTitle: "How We Built Our Website With AI-Enabled Delivery",
+        seoTitle: "Building Our Website With AI-Enabled Delivery",
         relatedService: "how-we-deliver",
         art: "aiWorkflow",
         focus: [

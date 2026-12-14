@@ -155,7 +155,7 @@ export default function DesignToolkitPage() {
 
                 <section className="service-page__section service-page__section--alt">
                     <div className="service-page__wrap">
-                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">ACCELERATED EXECUTION</p><h2>How We Deliver 2x&ndash;3x Faster with AI-Accelerated Workflows</h2><p className="service-page__index-summary">{service.intro}</p></div></Reveal>
+                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">ACCELERATED EXECUTION</p><h2>How We Deliver Faster with AI-Accelerated Workflows</h2><p className="service-page__index-summary">{service.intro}</p></div></Reveal>
                         <div className="service-page__process">{service.process.map(([title, description], index) => <Reveal className="service-page__process-step" key={title} index={index}><span>0{index + 1}</span><h3><CircleArrowRight aria-hidden="true" size={22} />{title}</h3><p>{description}</p></Reveal>)}</div>
                     </div>
                 </section>

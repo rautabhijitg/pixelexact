@@ -213,7 +213,7 @@ export default function DesignToDevelopmentHandoffChecklistPage() {
                             </div>
                         </Reveal>
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Static mockup compared with a production system" tabIndex={0}>
                                 <table className="service-page__table">
                                     <thead><tr><th>Dimension</th><th>The Static Mockup</th><th>The Dynamic Production System</th></tr></thead>
                                     <tbody>
@@ -290,7 +290,7 @@ export default function DesignToDevelopmentHandoffChecklistPage() {
                             </div>
                         </Reveal>
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Low-maturity compared with high-maturity handoff" tabIndex={0}>
                                 <table className="service-page__table">
                                     <thead><tr><th>Operational Area</th><th>Low-Maturity Handoff</th><th>High-Maturity Handoff</th></tr></thead>
                                     <tbody>

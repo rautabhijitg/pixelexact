@@ -9,7 +9,7 @@ import { articles } from "@/data/articles";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-    title: "Insights",
+    title: "Insights on UX, Design Systems & Frontend",
     description: "Practical notes on UX, UI, design systems, and frontend craft from the Pixel Exact team.",
     path: "/insights",
 });

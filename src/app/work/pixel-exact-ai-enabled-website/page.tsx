@@ -145,7 +145,7 @@ export default function AiEnabledWebsiteCaseStudyPage() {
                 <section className="service-page__section service-page__section--alt">
                     <div className="service-page__wrap">
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Project overview" tabIndex={0}>
                                 <table className="service-page__table">
                                     <tbody>
                                         {overview.map(([field, detail]) => <tr key={field}><th scope="row">{field}</th><td>{detail}</td></tr>)}

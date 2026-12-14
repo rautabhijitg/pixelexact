@@ -9,8 +9,8 @@ import { buildMetadata } from "@/lib/seo";
 import Button from "@/components/Button/Button";
 
 export const metadata: Metadata = buildMetadata({
-    title: "Services",
-    description: "UX & product design, UI & design systems, frontend & application development, website design & development, consultancy, Design Toolkit, and legacy application modernization, from one senior, AI-enabled team.",
+    title: "UX, UI & Frontend Development Services",
+    description: "UX, UI, accessibility, frontend, software and website development, consultancy and legacy modernization, from one senior, AI-enabled team.",
     path: "/services",
 });
 
@@ -24,7 +24,9 @@ const differentiators = [
 const capabilities = [
     ["UX Architecture & Product Strategy", "Uncover behavioral truth before placing pixels.", "Comprehensive user research, interactive wireframing, friction-free journey mapping, and accessibility auditing to build products users understand intuitively.", "/services/ux-product-design"],
     ["High-Fidelity UI & Governed Design Systems", "Scale interface aesthetics without design drift.", "Comprehensive visual design, design token architecture, centralized UI variables, and component governance that unify enterprise brands across multi-platform experiences.", "/services/ui-design-systems"],
+    ["Accessibility Development & Consulting", "Inclusive by design, accessible in code.", "WCAG 2.2 audits, inclusive design reviews, code remediation, and VPAT/ACR preparation support, with AI-assisted testing verified by people.", "/services/accessibility-development"],
     ["Frontend & Web Application Development", "Pixel-accurate interfaces backed by clean, maintainable code.", "Production-grade frontend development utilizing modern frameworks. We specialize in decoupled presentation layers to modernize legacy UI without disrupting core backend logic.", "/services/frontend-application-development"],
+    ["Software Development & Product Engineering", "From product idea to production-ready software.", "One senior-led delivery model across discovery, UX/UI, architecture, web and mobile engineering, QA, release, and ongoing improvement.", "/services/software-development"],
     ["End-to-End Website Design & Development", "High-converting, accessible, and fast web platforms.", "Turnkey web solutions uniting bespoke brand design, technical SEO, lightning-fast Core Web Vitals performance, and CMS architecture in a single, cohesive build cycle.", "/services/website-design-development"],
     ["Strategic Advisory & Technical Consulting", "Senior architectural oversight without vendor lock-in.", "On-demand access to 40+ years of collective expertise for UX teardowns, WCAG accessibility reviews, frontend code audits, and technical stack roadmapping.", "/services/consultancy"],
     ["Proprietary Design Toolkit", "40+ production-ready UI components built for extreme velocity.", "An actively maintained, themeable, and accessible component library featuring RTL/LTR support, dark mode toggles, and decoupled layout flexibility.", "/services/design-toolkit"],
@@ -74,7 +76,7 @@ export default function ServicesPage() {
 
                 <section className="service-page__section service-page__section--alt" id="what-we-do">
                     <div className="service-page__wrap">
-                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">CORE CAPABILITIES</p><h2>Seven Ways to Partner With Pixel Exact</h2><p className="service-page__index-summary">Deploy our senior team across your entire development lifecycle or engage us to solve a focused technical hurdle.</p></div></Reveal>
+                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">CORE CAPABILITIES</p><h2>Ways to Partner With Pixel Exact</h2><p className="service-page__index-summary">Deploy our senior team across your entire development lifecycle or engage us to solve a focused technical hurdle.</p></div></Reveal>
                         <div className="service-page__service-index">{capabilities.map(([title, tagline, description, href], index) => { const isLast = index === capabilities.length - 1 && capabilities.length % 2 === 1; return <Reveal className={isLast ? "service-page__service-card--wide" : undefined} key={title} index={index}><Link className="service-page__service-card" href={href}><span>0{index + 1}</span><h2>{title}</h2><p className="service-page__service-card-tagline">{tagline}</p><p>{description}</p><ArrowUpRight aria-hidden="true" size={22} /></Link></Reveal>; })}</div>
                     </div>
                 </section>

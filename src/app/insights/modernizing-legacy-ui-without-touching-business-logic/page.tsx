@@ -166,7 +166,7 @@ export default function ModernizingLegacyUiArticlePage() {
                             </div>
                         </Reveal>
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Full redevelopment compared with presentation-layer modernization" tabIndex={0}>
                                 <table className="service-page__table">
                                     <thead><tr><th>Dimension</th><th>Full Redevelopment</th><th>Presentation-Layer Modernization</th></tr></thead>
                                     <tbody>

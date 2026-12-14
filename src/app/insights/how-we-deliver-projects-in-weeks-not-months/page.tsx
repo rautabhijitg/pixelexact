@@ -189,7 +189,7 @@ export default function HowWeDeliverArticlePage() {
                             </div>
                         </Reveal>
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Traditional build compared with a reusable component model" tabIndex={0}>
                                 <table className="service-page__table">
                                     <thead><tr><th>Layer</th><th>Traditional Custom Build</th><th>Reusable Component Model</th><th>Business Advantage</th></tr></thead>
                                     <tbody>

@@ -34,7 +34,7 @@ $font-size-display-xl: clamp(2.625rem, 6vw, 4.625rem); // 42px -> 74px
   --color-paper: #ffffff;
   --color-blue: #173b67;
   --color-acid: #e31f2b;
-  --color-muted: #767676;
+  --color-muted: #6b6b6b; // 5.3:1 on white, 5.0:1 on --color-background-secondary (was #767676: 4.27:1 there)
   --color-line: rgba(23, 59, 103, 0.2);
 
   --color-black: #111111;

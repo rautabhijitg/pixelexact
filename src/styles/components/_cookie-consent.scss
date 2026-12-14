@@ -90,7 +90,8 @@
 // Pure-CSS coordination with the back-to-top button: it only needs to move
 // when the banner is actually present as a preceding sibling in the DOM
 // (the banner is unmounted, not just hidden, whenever it isn't showing).
-.cookie-consent-banner ~ .back-to-top { bottom: 92px; }
+// --cookie-banner-height is measured and set on <html> by CookieConsent.tsx.
+.cookie-consent-banner ~ .back-to-top { bottom: calc(var(--cookie-banner-height, 76px) + 16px); }
 
 // ---- Preference dialog -------------------------------------------------------
 .cookie-consent-overlay {
@@ -199,9 +200,12 @@
 .cookie-consent-toggle__state { min-width: 2.2em; color: var(--color-text-secondary); font-size: variables.$font-size-sm; font-weight: 600; }
 
 @media (max-width: 640px) {
-  .cookie-consent-banner__inner { padding: 18px 0; }
-  .cookie-consent-banner__actions { width: 100%; }
-  .cookie-consent-banner__actions .cookie-consent__button { flex: 1 1 auto; }
-  .cookie-consent-banner ~ .back-to-top { bottom: 132px; }
+  // Compact on small screens so the banner doesn't cover half the viewport:
+  // smaller text, and the two choice buttons share one row.
+  .cookie-consent-banner__inner { gap: 10px; width: min(100% - 32px, 1200px); padding: 14px 0; }
+  .cookie-consent-banner__text { font-size: variables.$font-size-sm; line-height: 1.5; }
+  .cookie-consent-banner__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .cookie-consent-banner__actions .cookie-consent__link-button { grid-column: 1 / -1; justify-self: start; min-height: 32px; }
+  .cookie-consent-banner__actions .cookie-consent__button { min-height: 44px; padding: 0 10px; font-size: variables.$font-size-sm; }
   .cookie-consent-dialog { max-height: 92vh; padding: 22px; }
 }

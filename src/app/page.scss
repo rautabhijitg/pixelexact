@@ -104,17 +104,24 @@
     &:hover { border-color: var(--color-red); color: var(--color-red); }
     &:active { transform: scale(0.94); }
   }
-  &__hero-dots { display: flex; align-items: center; gap: 10px; }
+  &__hero-dots { display: flex; align-items: center; gap: 0; }
+  // 24x24 hit area (WCAG 2.5.8) around an unchanged 10px visual dot.
   &__hero-dot {
-    width: 10px; height: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 24px; height: 24px;
     padding: 0;
     border: 0;
-    border-radius: var(--radius-pill);
-    background: var(--color-line);
+    background: transparent;
     cursor: pointer;
-    transition: width var(--transition-fast), background var(--transition-fast);
+    &::before {
+      content: "";
+      width: 10px; height: 10px;
+      border-radius: var(--radius-pill);
+      background: var(--color-line);
+      transition: width var(--transition-fast), background var(--transition-fast);
+    }
   }
-  &__hero-dot--active { width: 28px; background: var(--color-red); }
+  &__hero-dot--active::before { width: 28px; background: var(--color-red); }
 
   &__credibility { padding: 56px 0; border-bottom: 1px solid var(--color-line); }
   &__credibility-grid, &__work-grid, &__services, &__audience-grid, &__insights { display: grid; gap: 24px; }
@@ -209,6 +216,11 @@
     &__swatches { grid-template-columns: repeat(3, 1fr); }
     &__hero-controls { gap: 14px; margin-top: 28px; }
   }
+}
+
+// WCAG 1.4.10 Reflow: two client names per row overflow (and get clipped) at 320px.
+@media (max-width: 400px) {
+  .pe__trust-row { grid-template-columns: 1fr; }
 }
 
 // Desktop-only: swap which side the visual sits on for a given slide. Scoped

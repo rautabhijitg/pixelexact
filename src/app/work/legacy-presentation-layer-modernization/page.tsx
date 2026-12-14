@@ -140,7 +140,7 @@ export default function LegacyModernizationCaseStudyPage() {
                 <section className="service-page__section service-page__section--alt">
                     <div className="service-page__wrap">
                         <Reveal>
-                            <div className="service-page__table-wrap">
+                            <div className="service-page__table-wrap" role="region" aria-label="Project overview" tabIndex={0}>
                                 <table className="service-page__table">
                                     <tbody>
                                         {overview.map(([field, detail]) => <tr key={field}><th scope="row">{field}</th><td>{detail}</td></tr>)}
@@ -253,7 +253,7 @@ export default function LegacyModernizationCaseStudyPage() {
                             </div>
                         </Reveal>
                         <Reveal>
-                            <div className="service-page__code-panel">
+                            <div className="service-page__code-panel" role="region" aria-label="SCSS folder structure" tabIndex={0}>
                                 <p className="service-page__label">Representative SCSS structure</p>
                                 <ul className="service-page__tree">
                                     <li><span className="service-page__tree-label">styles/</span></li>
@@ -281,7 +281,7 @@ export default function LegacyModernizationCaseStudyPage() {
                             </div>
                         </Reveal>
                         <Reveal>
-                            <div className="service-page__code-panel">
+                            <div className="service-page__code-panel" role="region" aria-label="Legacy and modern SCSS side by side" tabIndex={0}>
                                 <p className="service-page__label">SCSS</p>
                                 <pre>{`/* Legacy: left exactly as it was */
 .btn-primary { ... }
@@ -292,7 +292,7 @@ export default function LegacyModernizationCaseStudyPage() {
                             </div>
                         </Reveal>
                         <Reveal index={1}>
-                            <div className="service-page__code-panel">
+                            <div className="service-page__code-panel" role="region" aria-label="HTML using legacy and new classes" tabIndex={0}>
                                 <p className="service-page__label">HTML</p>
                                 <pre>{`<!-- Same markup, new layer -->
 <button class="btn-primary mx-btn mx-btn--primary">`}</pre>

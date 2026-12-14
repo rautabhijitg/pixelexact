@@ -23,6 +23,7 @@ const relatedCapabilities = [
     ["Frontend & Application Engineering", "Deploy senior developers to execute audit recommendations, modernize legacy UI, or implement decoupled architectures.", "/services/frontend-application-development"],
     ["UI & Design Systems", "Resolve design-to-development drift permanently with unified design tokens, component libraries, and living governance rules.", "/services/ui-design-systems"],
     ["Website Design & Development", "Re-architect and rebuild underperforming marketing sites for sub-second page loads and technical SEO dominance.", "/services/website-design-development"],
+    ["Accessibility Development & Consulting", "Go beyond a one-off WCAG audit: remediation, inclusive design, and VPAT/ACR preparation support toward WCAG 2.2 AA.", "/services/accessibility-development"],
 ] as const;
 
 export default function ConsultancyPage() {
@@ -73,7 +74,7 @@ export default function ConsultancyPage() {
                         <p className="service-page__summary">{service.summary}</p>
                     </div>
                     <div className="service-page__wrap">
-                        <p className="service-page__index-summary">You don&apos;t always need a months-long agency retainer or an entire outsourced team. Often, what you need is a decisive, high-caliber second opinion: an objective teardown of an underperforming flow, an architectural review to de-risk an upcoming sprint, or an urgent WCAG compliance audit before an enterprise release. By combining AI-accelerated diagnostic tooling with over 40 years of collective senior design and frontend engineering experience, we deliver comprehensive technical audits, code assessments, and UX roadmaps 2x to 3x faster than traditional consultancies. Get deep, battle-tested guidance within days, not quarters.</p>
+                        <p className="service-page__index-summary">You don&apos;t always need a months-long agency retainer or an entire outsourced team. Often, what you need is a decisive, high-caliber second opinion: an objective teardown of an underperforming flow, an architectural review to de-risk an upcoming sprint, or an urgent WCAG compliance audit before an enterprise release. By combining AI-accelerated diagnostic tooling with over 40 years of collective senior design and frontend engineering experience, we deliver comprehensive technical audits, code assessments, and UX roadmaps on compressed timelines, with senior people reviewing every finding. Get deep, battle-tested guidance within days, not quarters.</p>
                     </div>
                 </section>
 
@@ -113,7 +114,7 @@ export default function ConsultancyPage() {
 
                 <section className="service-page__section">
                     <div className="service-page__wrap">
-                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">THE DELIVERY ENGINE</p><h2>High Velocity, Senior Governance: How AI Drives 2x&ndash;3x Faster Diagnostics</h2><p className="service-page__index-summary">{service.intro}</p></div></Reveal>
+                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">THE DELIVERY ENGINE</p><h2>High Velocity, Senior Governance: How AI Speeds Up Diagnostics</h2><p className="service-page__index-summary">{service.intro}</p></div></Reveal>
                         <div className="service-page__process">{service.process.map(([title, description], index) => <Reveal className="service-page__process-step" key={title} index={index}><span>0{index + 1}</span><h3><CircleArrowRight aria-hidden="true" size={22} />{title}</h3><p>{description}</p></Reveal>)}</div>
                     </div>
                 </section>
@@ -128,7 +129,7 @@ export default function ConsultancyPage() {
                 <section className="service-page__section">
                     <div className="service-page__wrap">
                         <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">NEXT STEPS & COMPLEMENTARY CAPABILITIES</p><h2>Often paired with this work.</h2></div></Reveal>
-                        <div className="service-page__related">{relatedCapabilities.map(([title, description, href], index) => <Reveal key={title} index={index}><Link className="service-page__related-card" href={href}><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" size={18} /></Link></Reveal>)}</div>
+                        <div className="service-page__related">{relatedCapabilities.map(([title, description, href], index) => { const isLast = index === relatedCapabilities.length - 1 && relatedCapabilities.length % 2 === 1; return <Reveal className={isLast ? "service-page__related-card--wide" : undefined} key={title} index={index}><Link className="service-page__related-card" href={href}><h3>{title}</h3><p>{description}</p><ArrowUpRight aria-hidden="true" size={18} /></Link></Reveal>; })}</div>
                     </div>
                 </section>
 

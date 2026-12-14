@@ -72,7 +72,7 @@ export default function WebsiteDesignDevelopmentPage() {
                         <p className="service-page__summary">{service.summary}</p>
                     </div>
                     <div className="service-page__wrap">
-                        <p className="service-page__index-summary">Most websites fail because they&apos;re built by committee: an external designer hands off a mockup, a developer cuts corners during code conversion, and an SEO consultant is brought in too late to fix technical architecture issues. We replace fragmented agency handoffs with a single, high-performance web delivery engine. By integrating AI-accelerated design and development pipelines, including automated responsive scaffolding, smart content structuring, and real-time Core Web Vitals optimization, we deliver production-ready web platforms 2x to 3x faster than traditional agencies. From information architecture to final commit, our senior team crafts fast, accessible, and search-optimized web platforms in weeks, not months.</p>
+                        <p className="service-page__index-summary">Most websites fail because they&apos;re built by committee: an external designer hands off a mockup, a developer cuts corners during code conversion, and an SEO consultant is brought in too late to fix technical architecture issues. We replace fragmented agency handoffs with a single, high-performance web delivery engine. By integrating AI-accelerated design and development pipelines, including automated responsive scaffolding, smart content structuring, and real-time Core Web Vitals optimization, we deliver production-ready web platforms on compressed timelines, without the hand-offs that slow traditional agency projects. From information architecture to final commit, our senior team crafts fast, accessible, and search-optimized web platforms in weeks, not months.</p>
                     </div>
                 </section>
 
@@ -112,7 +112,7 @@ export default function WebsiteDesignDevelopmentPage() {
 
                 <section className="service-page__section">
                     <div className="service-page__wrap">
-                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">THE DELIVERY ENGINE</p><h2>High Velocity, Senior Governance: How AI Drives 2x&ndash;3x Faster Delivery</h2><p className="service-page__index-summary">{service.intro}</p></div></Reveal>
+                        <Reveal><div className="service-page__section-head"><p className="service-page__eyebrow">THE DELIVERY ENGINE</p><h2>High Velocity, Senior Governance: How AI Speeds Up Delivery</h2><p className="service-page__index-summary">{service.intro}</p></div></Reveal>
                         <div className="service-page__process">{service.process.map(([title, description], index) => <Reveal className="service-page__process-step" key={title} index={index}><span>0{index + 1}</span><h3><CircleArrowRight aria-hidden="true" size={22} />{title}</h3><p>{description}</p></Reveal>)}</div>
                     </div>
                 </section>

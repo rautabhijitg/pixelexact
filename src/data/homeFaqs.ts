@@ -17,7 +17,7 @@ export type HomeFaq = {
 export const homeFaqs: HomeFaq[] = [
     {
         question: "What services does Pixel Exact provide?",
-        answer: "Seven services built around one connected delivery process: UX & Product Design, UI & Design Systems, Frontend & Application Development, Website Design & Development, Consultancy, a production-ready Design Toolkit, and Legacy Application Modernization. Each can be engaged on its own or combined, depending on whether you need a full product built end to end or targeted support for one bottleneck. See the {{link}} for what each one covers.",
+        answer: "Nine services built around one connected delivery process: UX & Product Design, UI & Design Systems, Accessibility Development & Consulting, Frontend & Application Development, Software Development & Product Engineering, Website Design & Development, Consultancy, a production-ready Design Toolkit, and Legacy Application Modernization. Each can be engaged on its own or combined, depending on whether you need a full product built end to end or targeted support for one bottleneck. See the {{link}} for what each one covers.",
         links: [{ token: "{{link}}", href: "/services", label: "full services overview" }],
     },
     {

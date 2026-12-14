@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { SITE_NAME } from "@/lib/seo";
+import { servicePages } from "@/components/ServicePage/serviceData";
 import {
     EMAIL_PATTERN,
     NAME_MAX_LENGTH,
@@ -15,6 +16,12 @@ const MAX_CONTENT_LENGTH_BYTES = 20_000;
 const MIN_SUBMIT_MS = 1_200; // faster than this and it's almost certainly a bot filling the form programmatically.
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1_000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+// Auto-confirmation emails go to an address the visitor typed, so they are the
+// part of this endpoint that could be abused to send mail to third parties.
+// Limits below hold even if the client IP is spoofed via X-Forwarded-For.
+const CONFIRMATION_PER_ADDRESS_WINDOW_MS = 60 * 60 * 1_000;
+const CONFIRMATION_GLOBAL_WINDOW_MS = 60 * 60 * 1_000;
+const CONFIRMATION_GLOBAL_MAX = 30;
 
 type ContactPayload = {
     name?: unknown;
@@ -23,6 +30,7 @@ type ContactPayload = {
     message?: unknown;
     company_website?: unknown; // honeypot
     startedAt?: unknown; // client-side form-render timestamp, used for a timing-based bot check
+    service?: unknown; // optional service slug the enquiry came from (e.g. /contact?service=accessibility-development)
 };
 
 // In-memory, per-server-instance fixed-window limiter. This app runs as a single
@@ -49,6 +57,24 @@ function isRateLimited(ip: string): boolean {
 
     entry.count += 1;
     return entry.count > RATE_LIMIT_MAX_REQUESTS;
+}
+
+const confirmationsByAddress = new Map<string, number>();
+const confirmationTimestamps: number[] = [];
+
+/** True if an auto-confirmation may be sent to this address now (and records it). */
+function allowConfirmation(address: string): boolean {
+    const now = Date.now();
+    for (const [key, sentAt] of confirmationsByAddress) {
+        if (now - sentAt > CONFIRMATION_PER_ADDRESS_WINDOW_MS) confirmationsByAddress.delete(key);
+    }
+    while (confirmationTimestamps.length && now - confirmationTimestamps[0]! > CONFIRMATION_GLOBAL_WINDOW_MS) {
+        confirmationTimestamps.shift();
+    }
+    if (confirmationsByAddress.has(address) || confirmationTimestamps.length >= CONFIRMATION_GLOBAL_MAX) return false;
+    confirmationsByAddress.set(address, now);
+    confirmationTimestamps.push(now);
+    return true;
 }
 
 function getClientIp(request: Request): string {
@@ -171,6 +197,8 @@ export async function POST(request: Request) {
     const email = typeof payload.email === "string" ? payload.email.trim().toLowerCase().slice(0, EMAIL_MAX_LENGTH) : "";
     const company = cleanText(payload.company, COMPANY_MAX_LENGTH);
     const message = typeof payload.message === "string" ? payload.message.trim().slice(0, MESSAGE_MAX_LENGTH) : "";
+    // Only accept known service slugs - never echo arbitrary client input into the email.
+    const serviceTitle = typeof payload.service === "string" && Object.hasOwn(servicePages, payload.service) ? servicePages[payload.service].title : "";
 
     const errors: Record<string, string> = {};
     if (!name) errors.name = "Enter your name.";
@@ -179,6 +207,12 @@ export async function POST(request: Request) {
 
     if (Object.keys(errors).length > 0) {
         return NextResponse.json({ error: "Missing or invalid fields.", fieldErrors: errors }, { status: 400 });
+    }
+
+    // Second limiter keyed on the submitted address: unlike the IP, the
+    // client can't rotate this without also changing who receives mail.
+    if (isRateLimited(`email:${email}`)) {
+        return NextResponse.json({ error: "Too many requests. Please try again later." }, { status: 429 });
     }
 
     const apiKey = process.env.RESEND_API_KEY;
@@ -205,6 +239,7 @@ export async function POST(request: Request) {
                 <tr><td style="padding: 10px 16px 10px 0; border-bottom: 1px solid #e5e5e5; font-weight: 600; white-space: nowrap; vertical-align: top;">Name</td><td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5;">${safeName}</td></tr>
                 <tr><td style="padding: 10px 16px 10px 0; border-bottom: 1px solid #e5e5e5; font-weight: 600; white-space: nowrap; vertical-align: top;">Email</td><td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5;"><a href="mailto:${safeEmail}" style="color: #173963;">${safeEmail}</a></td></tr>
                 ${company ? `<tr><td style="padding: 10px 16px 10px 0; border-bottom: 1px solid #e5e5e5; font-weight: 600; white-space: nowrap; vertical-align: top;">Company</td><td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5;">${safeCompany}</td></tr>` : ""}
+                ${serviceTitle ? `<tr><td style="padding: 10px 16px 10px 0; border-bottom: 1px solid #e5e5e5; font-weight: 600; white-space: nowrap; vertical-align: top;">Service</td><td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5;">${escapeHtml(serviceTitle)}</td></tr>` : ""}
                 <tr><td style="padding: 10px 16px 10px 0; border-bottom: 1px solid #e5e5e5; font-weight: 600; white-space: nowrap; vertical-align: top;">Message</td><td style="padding: 10px 0; border-bottom: 1px solid #e5e5e5;">${safeMessage}</td></tr>
                 <tr><td style="padding: 10px 16px 10px 0; font-weight: 600; white-space: nowrap; vertical-align: top;">Submitted</td><td style="padding: 10px 0;">${submittedAtDisplay}</td></tr>
             </table>
@@ -217,6 +252,7 @@ export async function POST(request: Request) {
         `Name: ${name}`,
         `Email: ${email}`,
         company ? `Company: ${company}` : null,
+        serviceTitle ? `Service: ${serviceTitle}` : null,
         `Submitted: ${submittedAtDisplay}`,
         "",
         message,
@@ -234,16 +270,24 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "Could not send your message. Please try again." }, { status: 502 });
     }
 
+    // Deliberately contains no visitor-supplied text (not even the name), so
+    // the form can't be used to deliver attacker-written content to a third
+    // party's inbox from this domain.
     const confirmationHtml = `
         <div style="font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 480px; margin: 0 auto; color: #1a1a1a;">
             <h2 style="margin: 0 0 16px; color: #173963;">Thanks for getting in touch.</h2>
-            <p style="margin: 0 0 12px; line-height: 1.6;">Hi ${safeName},</p>
+            <p style="margin: 0 0 12px; line-height: 1.6;">Hello,</p>
             <p style="margin: 0 0 12px; line-height: 1.6;">Thanks for reaching out to ${SITE_NAME}. We've received your message and will connect with you shortly.</p>
             <p style="margin: 0; line-height: 1.6;">Best,<br />${SITE_NAME}</p>
         </div>
     `.trim();
 
-    const confirmationText = `Hi ${name},\n\nThanks for reaching out to ${SITE_NAME}. We've received your message and will connect with you shortly.\n\nBest,\n${SITE_NAME}`;
+    const confirmationText = `Hello,\n\nThanks for reaching out to ${SITE_NAME}. We've received your message and will connect with you shortly.\n\nBest,\n${SITE_NAME}`;
+
+    if (!allowConfirmation(email)) {
+        console.warn("Contact form: confirmation email skipped (per-address or global limit reached).");
+        return NextResponse.json({ ok: true });
+    }
 
     const confirmationSent = await sendEmail(apiKey, fromEmail, {
         to: email,
